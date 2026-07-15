@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           xmlns="http://javafx.com/javafx/21"
+           fx:controller="Controladores.BienvenidaControlador"
+           prefWidth="600.0" prefHeight="480.0"
+           style="-fx-background-color: linear-gradient(to bottom, #0d0d1a, #1a1a2e, #16213e);">
+
+   <children>
+
+      <!-- Decoración: círculos de fondo -->
+      <Circle radius="200" fill="transparent"
+              stroke="#e94560" strokeWidth="1" opacity="0.12"
+              translateX="-160" translateY="-80"/>
+      <Circle radius="130" fill="transparent"
+              stroke="#533483" strokeWidth="1" opacity="0.18"
+              translateX="190" translateY="90"/>
+      <Circle radius="80" fill="transparent"
+              stroke="#e94560" strokeWidth="1" opacity="0.1"
+              translateX="210" translateY="-130"/>
+
+      <!-- Contenido central -->
+      <VBox alignment="CENTER" spacing="0">
+
+         <!-- Icono de cine -->
+         <Label text="🎬"
+                style="-fx-font-size:56; -fx-effect: dropshadow(gaussian, #e94560, 18, 0.6, 0, 0);"
+                VBox.vgrow="NEVER"/>
+
+         <!-- Separador decorativo -->
+         <HBox alignment="CENTER" spacing="8" VBox.vgrow="NEVER" style="-fx-padding: 8 0 4 0;">
+            <Line startX="0" endX="50" stroke="#e94560" strokeWidth="1.5" opacity="0.6"/>
+            <Circle radius="3" fill="#e94560" opacity="0.8"/>
+            <Circle radius="5" fill="#e94560"/>
+            <Circle radius="3" fill="#e94560" opacity="0.8"/>
+            <Line startX="0" endX="50" stroke="#e94560" strokeWidth="1.5" opacity="0.6"/>
+         </HBox>
+
+         <!-- Título POLICINE -->
+         <Label text="POLICINE"
+                style="-fx-text-fill: white;
+                       -fx-font-size: 54;
+                       -fx-font-weight: bold;
+                       -fx-font-family: 'Arial Black';
+                       -fx-letter-spacing: 8;
+                       -fx-effect: dropshadow(gaussian, #e94560, 20, 0.5, 0, 2);"
+                VBox.vgrow="NEVER"/>
+
+         <!-- Slogan -->
+         <Label text="Tu experiencia cinematográfica, sin filas ni límites"
+                wrapText="true" textAlignment="CENTER"
+                style="-fx-text-fill: #a0a8c0;
+                       -fx-font-size: 14;
+                       -fx-font-style: italic;
+                       -fx-padding: 4 20 24 20;"
+                VBox.vgrow="NEVER"/>
+
+         <!-- Estrellitas decorativas -->
+         <Label text="★  ★  ★  ★  ★"
+                style="-fx-text-fill: #e94560; -fx-font-size: 12; -fx-opacity: 0.7;"
+                VBox.vgrow="NEVER"/>
+
+         <Region prefHeight="28"/>
+
+         <!-- Botones principales -->
+         <VBox alignment="CENTER" spacing="14" style="-fx-padding: 0 60 0 60;">
+
+            <Button text="🎟  Iniciar sesión"
+                    onAction="#onIniciarSesion"
+                    prefWidth="280" prefHeight="50"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 16;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 25;
+                           -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, #e94560, 12, 0.4, 0, 3);"
+                    onMouseEntered="#onHoverUsuario"
+                    onMouseExited="#onExitUsuario"/>
+         </VBox>
+
+         <Region prefHeight="20"/>
+
+         <!-- Pie de página -->
+         <Label text="Desarrollado por Karen Tapia e Isaac Sarria"
+                style="-fx-text-fill: #3a3a5a; -fx-font-size: 10;"/>
+
+      </VBox>
+   </children>
+</StackPane>

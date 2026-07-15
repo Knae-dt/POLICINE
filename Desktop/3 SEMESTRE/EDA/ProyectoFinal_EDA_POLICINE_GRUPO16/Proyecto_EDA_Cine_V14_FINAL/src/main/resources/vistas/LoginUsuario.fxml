@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           xmlns="http://javafx.com/javafx/21"
+           fx:controller="Controladores.LoginUsuarioControlador"
+           prefWidth="480.0" prefHeight="400.0"
+           style="-fx-background-color: linear-gradient(to bottom, #0d0d1a, #1a1a2e);">
+   <children>
+
+      <Circle radius="150" fill="transparent"
+              stroke="#e94560" strokeWidth="1" opacity="0.1"
+              translateX="170" translateY="-100"/>
+
+      <VBox alignment="CENTER" spacing="18" style="-fx-padding: 40 60 40 60;">
+
+         <!-- Encabezado -->
+         <VBox alignment="CENTER" spacing="4">
+            <Label text="🎟"  style="-fx-font-size:36;"/>
+            <Label text="Acceso de Usuario"
+                   style="-fx-text-fill: white; -fx-font-size: 22; -fx-font-weight: bold;"/>
+            <Label text="Ingresa tus datos para reservar tu asiento"
+                   style="-fx-text-fill: #7a80a0; -fx-font-size: 12;"/>
+         </VBox>
+
+         <!-- Formulario -->
+         <VBox spacing="12" style="-fx-background-color: #16213e;
+                                    -fx-padding: 24;
+                                    -fx-background-radius: 14;
+                                    -fx-effect: dropshadow(gaussian, black, 12, 0.4, 0, 4);">
+
+            <Label text="Nombre de Usuario" style="-fx-text-fill: #a0a8c0; -fx-font-size: 11;"/>
+            <TextField fx:id="campoNombre" promptText="Ej: María Pérez"
+                       style="-fx-background-color: #0f3460;
+                              -fx-text-fill: white;
+                              -fx-prompt-text-fill: #556;
+                              -fx-background-radius: 8;
+                              -fx-padding: 10 14;
+                              -fx-font-size: 13;"/>
+
+            <Label text="Correo" style="-fx-text-fill: #a0a8c0; -fx-font-size: 11;"/>
+            <TextField fx:id="campoEmail" promptText="Ej: maria@epn.edu.ec"
+                       style="-fx-background-color: #0f3460;
+                              -fx-text-fill: white;
+                              -fx-prompt-text-fill: #556;
+                              -fx-background-radius: 8;
+                              -fx-padding: 10 14;
+                              -fx-font-size: 13;"/>
+
+            <Label fx:id="lblPassword" text="Contraseña" managed="false" visible="false"
+                   style="-fx-text-fill: #a0a8c0; -fx-font-size: 11;"/>
+            <PasswordField fx:id="campoPassword" promptText="••••••"
+                           managed="false" visible="false"
+                           style="-fx-background-color: #1a0a3e;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #556;
+                                  -fx-background-radius: 8;
+                                  -fx-padding: 10 14;
+                                  -fx-font-size: 13;"/>
+
+            <Label fx:id="lblError" text=""
+                   style="-fx-text-fill: #e94560; -fx-font-size: 11;" wrapText="true"/>
+
+            <Button text="Entrar a la sala  →"
+                    onAction="#onIngresar"
+                    prefWidth="Infinity" prefHeight="44"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 14;
+                           -fx-background-radius: 8;
+                           -fx-cursor: hand;"/>
+         </VBox>
+
+         <!-- Volver -->
+         <Button text="← Volver al inicio"
+                 onAction="#onVolver"
+                 style="-fx-background-color: transparent;
+                        -fx-text-fill: #7a80a0;
+                        -fx-font-size: 12;
+                        -fx-cursor: hand;
+                        -fx-underline: true;"/>
+      </VBox>
+   </children>
+</StackPane>

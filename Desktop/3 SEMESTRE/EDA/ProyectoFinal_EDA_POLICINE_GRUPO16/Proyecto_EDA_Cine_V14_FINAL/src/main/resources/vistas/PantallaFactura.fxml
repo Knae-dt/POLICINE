@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           xmlns="http://javafx.com/javafx/23"
+           fx:controller="Controladores.FacturaControlador"
+           prefWidth="480.0" prefHeight="570.0"
+           style="-fx-background-color: linear-gradient(to bottom, #0d0d1a, #1a1a2e);">
+   <children>
+
+      <VBox alignment="TOP_CENTER" spacing="0" style="-fx-padding: 28 36 28 36;">
+
+         <Label text="✅" style="-fx-font-size:48; -fx-padding:0 0 4 0;"/>
+         <Label text="¡Pago exitoso!"
+                style="-fx-text-fill:#4CAF50; -fx-font-size:22; -fx-font-weight:bold;
+                       -fx-effect:dropshadow(gaussian,#4CAF50,12,0.4,0,0);"/>
+         <Label text="Tu reserva ha sido confirmada"
+                style="-fx-text-fill:#7a80a0; -fx-font-size:12; -fx-padding:2 0 16 0;"/>
+
+         <!-- Cuerpo de la factura -->
+         <VBox style="-fx-background-color:#16213e; -fx-background-radius:14;
+                      -fx-effect:dropshadow(gaussian,black,14,0.5,0,4);">
+
+            <!-- Header -->
+            <HBox alignment="CENTER"
+                  style="-fx-background-color:#0f3460; -fx-padding:14;
+                         -fx-background-radius:14 14 0 0;">
+               <VBox alignment="CENTER" spacing="2">
+                  <Label text="🎬 POLICINE"
+                         style="-fx-text-fill:white; -fx-font-size:17; -fx-font-weight:bold;
+                                -fx-font-family:'Arial Black';"/>
+                  <Label text="COMPROBANTE DE COMPRA"
+                         style="-fx-text-fill:#a0a8c0; -fx-font-size:9; -fx-letter-spacing:2;"/>
+               </VBox>
+            </HBox>
+
+            <Line startX="0" endX="408" stroke="#e94560" strokeWidth="1.5" opacity="0.5"/>
+
+            <VBox spacing="9" style="-fx-padding:16 22 18 22;">
+
+               <!-- Nº y fecha -->
+               <HBox>
+                  <Label text="Nº Factura" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblNumFactura"
+                         style="-fx-text-fill:white; -fx-font-size:11; -fx-font-weight:bold;"/>
+               </HBox>
+               <HBox>
+                  <Label text="Fecha y hora" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblFecha"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+
+               <Line startX="0" endX="380" stroke="#2a2a4a" strokeWidth="1"/>
+
+               <!-- Cliente -->
+               <HBox>
+                  <Label text="Cliente" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblCliente"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+               <HBox>
+                  <Label text="RUC / Cédula" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblRUC"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+               <HBox>
+                  <Label text="Correo" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblCorreo"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+
+               <Line startX="0" endX="380" stroke="#2a2a4a" strokeWidth="1"/>
+
+               <!-- Compra -->
+               <HBox>
+                  <Label text="Película" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblPelicula"
+                         style="-fx-text-fill:#e94560; -fx-font-size:11; -fx-font-weight:bold;"/>
+               </HBox>
+               <HBox>
+                  <Label text="Asientos" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblAsientos"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+               <HBox>
+                  <Label text="Tipo de pago" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblTipoPago"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+               <HBox>
+                  <Label text="Tarjeta" prefWidth="140"
+                         style="-fx-text-fill:#6a70a0; -fx-font-size:11;"/>
+                  <Label fx:id="lblTarjeta"
+                         style="-fx-text-fill:white; -fx-font-size:11;"/>
+               </HBox>
+
+               <Line startX="0" endX="380" stroke="#2a2a4a" strokeWidth="1"/>
+
+               <!-- Total -->
+               <HBox alignment="CENTER_RIGHT">
+                  <Label text="TOTAL" HBox.hgrow="ALWAYS"
+                         style="-fx-text-fill:#a0a8c0; -fx-font-size:13; -fx-font-weight:bold;"/>
+                  <Label fx:id="lblTotal"
+                         style="-fx-text-fill:#4CAF50; -fx-font-size:22; -fx-font-weight:bold;"/>
+               </HBox>
+            </VBox>
+         </VBox>
+
+         <Region prefHeight="16"/>
+
+         <Button text="Finalizar sesión  →" onAction="#onFinalizar"
+                 prefWidth="260" prefHeight="44"
+                 style="-fx-background-color:#e94560; -fx-text-fill:white;
+                        -fx-font-weight:bold; -fx-font-size:14;
+                        -fx-background-radius:22; -fx-cursor:hand;
+                        -fx-effect:dropshadow(gaussian,#e94560,10,0.35,0,2);"/>
+      </VBox>
+   </children>
+</StackPane>

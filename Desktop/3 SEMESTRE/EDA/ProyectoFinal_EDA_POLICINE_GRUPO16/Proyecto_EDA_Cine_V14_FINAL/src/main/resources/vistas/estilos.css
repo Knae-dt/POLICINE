@@ -1,0 +1,68 @@
+/*
+ * Estilos para que la TableView del panel de administrador
+ * combine con la paleta oscura del resto de la app
+ */
+
+.table-view {
+    -fx-background-color: #16213e;
+    -fx-control-inner-background: #16213e;
+    -fx-control-inner-background-alt: #1a1a2e; /* filas alternas */
+    -fx-table-cell-border-color: transparent;
+    -fx-border-color: #0f3460;
+    -fx-border-width: 1;
+}
+
+/* Encabezados de columna */
+.table-view .column-header-background {
+    -fx-background-color: #0f3460;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #0f3460;
+    -fx-border-color: transparent #16213e transparent transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+/* Filas */
+.table-row-cell {
+    -fx-background-color: #16213e;
+    -fx-table-cell-border-color: transparent;
+}
+.table-row-cell:odd {
+    -fx-background-color: #1a1a2e;
+}
+.table-row-cell:selected {
+    -fx-background-color: #533483;
+}
+.table-row-cell:hover {
+    -fx-background-color: #22315e;
+}
+
+/* Celdas / texto */
+.table-cell {
+    -fx-text-fill: #e8e8f0;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 6 8 6 8;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Placeholder cuando la tabla está vacía */
+.table-view .placeholder .label {
+    -fx-text-fill: #a0a0c0;
+}
+
+/* Barra de scroll, para que no quede blanca */
+.table-view .scroll-bar {
+    -fx-background-color: #16213e;
+}
+.table-view .scroll-bar .thumb {
+    -fx-background-color: #0f3460;
+    -fx-background-radius: 6;
+}
